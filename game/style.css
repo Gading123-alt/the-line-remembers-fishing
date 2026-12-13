@@ -1,0 +1,57 @@
+/* The Line Remembers — page shell. The game itself is one canvas; the page
+   only centres it on a deep-lake backdrop and keeps it crisp at any size. */
+:root {
+  --lake-deep: #06222e;
+  --lake-mid: #0a3547;
+  --foam: #dff3f2;
+  --brass: #e8b34b;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #14506b 0%, transparent 60%),
+    linear-gradient(180deg, var(--lake-mid), var(--lake-deep) 70%);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--foam);
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+#lake {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  border-radius: 0;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(223, 243, 242, 0.18),
+    0 0 0 6px rgba(6, 34, 46, 0.65);
+  background: #0a3547;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  display: none;
+  max-width: 880px;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(223, 243, 242, 0.75);
+}
+#fallback strong { color: var(--brass); }
+@media (max-width: 720px) {
+  #stage { padding: 6px; }
+  #fallback { font-size: 12px; }
+}
