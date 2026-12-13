@@ -1,0 +1,10 @@
+html, body { margin: 0; padding: 0; background: #030d18; height: 100%; overflow: hidden; }
+#stage { position: relative; width: 100vw; height: 100vh; display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, #0a2740 0%, #030d18 65%, #01060d 100%); }
+#lake { width: min(100vw, calc(100vh * 16 / 9)); height: auto; display: block;
+  box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,205,110,.16); cursor: pointer; }
+#hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  font: 13px/1.4 system-ui, sans-serif; color: #ffe9bd; background: rgba(10,16,8,.72);
+  padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(255,205,110,.3);
+  white-space: nowrap; pointer-events: none; }
+@media (max-width: 760px) { #hint { display: none; } }
